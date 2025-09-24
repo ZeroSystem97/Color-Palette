@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Pallete</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Color Pallete</h1>
+        <p class="desc">This is a Color Pallete, please upload an image to get the color pallete.</p>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*">
+            <button type="submit">Upload Image</button>
+        </form>
+        {% if colors %}
+        <h2 class="section-title">Top Colors</h2>
+        <div class="swatches">
+            {% for c in colors %}
+            <div class="swatch" title="RGB({{ c.r }}, {{ c.g }}, {{ c.b }}) {{ c.hex }}" data-hex="{{ c.hex }}"></div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <script>
+        (function() {
+            var nodes = document.querySelectorAll('.swatch[data-hex]');
+            for (var i = 0; i < nodes.length; i++) {
+                var hex = nodes[i].getAttribute('data-hex');
+                if (hex) nodes[i].style.backgroundColor = hex;
+            }
+        })();
+    </script>
+</body>
+</html>
